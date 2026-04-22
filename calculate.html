@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.calculate {
+    width: 300px;
+    background: #1e293b;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.output {
+    background: #020617;
+    color: white;
+    padding: 20px;
+    text-align: right;
+}
+
+.output p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.display-1 {
+    font-size: 18px;
+    opacity: 0.6;
+}
+
+.display-2 {
+    font-size: 22px;
+}
+
+.display-3 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.input {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.button {
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+    border: 1px solid #334155;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #334155;
+}
+
+.number {
+    background: #1e293b;
+}
+
+.symbol {
+    background: #0ea5e9;
+}
+
+.symbol:hover {
+    background: #0284c7;
+}
+    </style>
+    <title>calculate app</title>
+</head>
+<body>
+    <div class="calculate">
+        <div class="output">
+            <p> calculate</p>
+            <div class="display-1">0</div>
+            <div class="display-2">0</div>
+            <div class="display-3">0</div>
+        </div>
+        <div class="input">
+            <div class="button">c</div>
+            <div class="button">ce</div>
+            <div class="button symbol">%</div>
+            <div class="button symbol">/</div>
+
+            <div class="button number">9</div>
+            <div class="button number">8</div>
+            <div class="button number">7</div>
+            <div class="button symbol">x</div>
+
+            <div class="button number">6</div>
+            <div class="button number">5</div>
+            <div class="button number">4</div>
+            <div class="button symbol">-</div>
+
+            <div class="button number">3</div>
+            <div class="button number">2</div>
+            <div class="button number">1</div>
+            <div class="button symbol">+</div>
+
+            <div class="button number">0</div>
+            <div class="button symbol">.</div>
+            <div class="button symbol">()</div>
+            <div class="button symbol">=</div>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        const buttons = document.querySelectorAll(".button");
+const display1 = document.querySelector(".display-1");
+const display2 = document.querySelector(".display-2");
+const display3 = document.querySelector(".display-3");
+
+let currentInput = "";
+let operator = "";
+let firstValue = "";
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.innerText;
+
+        if (!isNaN(value) || value === ".") {
+            currentInput += value;
+            display3.innerText = currentInput;
+        }
+
+        else if (value === "c") {
+            currentInput = "";
+            firstValue = "";
+            operator = "";
+            display1.innerText = "0";
+            display2.innerText = "0";
+            display3.innerText = "0";
+        }
+
+        else if (value === "ce") {
+            currentInput = "";
+            display3.innerText = "0";
+        }
+
+        else if (value === "=") {
+            if (firstValue && currentInput) {
+                let result = calculate(firstValue, currentInput, operator);
+                display2.innerText = result;
+                display3.innerText = result;
+                firstValue = result;
+                currentInput = "";
+            }
+        }
+
+        else {
+            operator = value;
+            firstValue = currentInput;
+            currentInput = "";
+            display1.innerText = firstValue + " " + operator;
+        }
+    });
+});
+
+function calculate(a, b, op) {
+    a = parseFloat(a);
+    b = parseFloat(b);
+
+    switch(op) {
+        case "+": return a + b;
+        case "-": return a - b;
+        case "x": return a * b;
+        case "/": return a / b;
+        case "%": return a % b;
+        default: return b;
+    }
+}
+    </script>
+</body>
+</html>
